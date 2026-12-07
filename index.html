@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empire at War Revised</title>
+<meta name="description" content="Empire at War Revised: a new engine for Star Wars: Empire at War – Forces of Corruption. Download for Windows and Linux.">
+<meta property="og:title" content="Empire at War Revised">
+<meta property="og:description" content="A new engine for a new era. Download for Windows and Linux.">
+<meta property="og:image" content="https://eawr.ernst.work/assets/poster.jpg">
+<link rel="icon" type="image/png" href="assets/emblem-512.png">
+<link rel="preload" href="assets/fonts/oswald-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <h1 class="title reveal">EMPIRE AT WAR</h1>
+    <div class="lockup reveal">
+      <img src="assets/emblem-512.png" alt="" width="96" height="96" class="emblem">
+      <span class="revised">REVISED</span>
+    </div>
+    <p class="tagline reveal">A new engine for a new era</p>
+
+    <div class="downloads reveal" id="downloads">
+      <a class="dl" id="dl-windows" data-os="windows" href="https://github.com/EaW-Revised/EaW-Revised/releases/latest">
+        <span class="dl-os">Windows</span>
+        <span class="dl-meta" data-field="meta">x64 · portable zip</span>
+      </a>
+      <a class="dl" id="dl-linux" data-os="linux" href="https://github.com/EaW-Revised/EaW-Revised/releases/latest">
+        <span class="dl-os">Linux</span>
+        <span class="dl-meta" data-field="meta">x64 · AppImage</span>
+      </a>
+    </div>
+
+    <div class="channel reveal" role="group" aria-label="Release channel">
+      <button type="button" class="ch is-active" data-channel="stable">Stable</button>
+      <button type="button" class="ch" data-channel="preview">Preview</button>
+      <span class="release-line" id="release-line">Latest stable release</span>
+    </div>
+
+    <p class="req reveal">Requires your own copy of <em>Star Wars: Empire at War – Forces of Corruption</em>. No game assets are included.</p>
+  </div>
+  <a class="scroll-cue" href="#showcase" aria-label="Scroll to showcase"></a>
+</header>
+
+<main>
+  <section class="section" id="showcase">
+    <div class="kicker"><span class="bar"></span>Showcase</div>
+    <h2 class="headline">SEE IT IN <span class="gold">ACTION.</span></h2>
+    <div class="video" id="video" data-yt="e-eGS4Bjkzc">
+      <img src="assets/poster.jpg" alt="Empire at War Revised showcase video" loading="lazy">
+      <button type="button" class="play" aria-label="Play the showcase video">
+        <span class="play-icon"></span>
+      </button>
+      <p class="video-note">Playing loads the video from YouTube. <a href="https://www.youtube.com/watch?v=e-eGS4Bjkzc">Watch on YouTube</a></p>
+    </div>
+  </section>
+
+  <section class="section about">
+    <div class="kicker"><span class="bar"></span>The project</div>
+    <h2 class="headline">ORIGINAL ASSETS. <span class="gold">NEW ENGINE.</span></h2>
+    <ul class="points">
+      <li><b>Standalone reimplementation</b> of Forces of Corruption: C++20 core, Godot presentation layer.</li>
+      <li><b>Built for performance</b>: bigger battles, more players, smoother play.</li>
+      <li><b>Runs your mods</b> through the built-in mod launcher.</li>
+      <li><b>Early development</b>: releases are playable previews, not yet a full replacement for the original.</li>
+    </ul>
+  </section>
+
+  <section class="section join">
+    <div class="kicker"><span class="bar"></span>Contribute</div>
+    <h2 class="headline">WANT TO <span class="gold">CONTRIBUTE?</span></h2>
+    <p class="lede">Developers, modders and testers are welcome.</p>
+    <div class="cards">
+      <a class="card" href="https://github.com/EaW-Revised/EaW-Revised">
+        <span class="icon i-github" aria-hidden="true"></span>
+        <span class="card-title">GitHub</span>
+        <span class="card-desc">Code, issues and releases</span>
+      </a>
+      <a class="card" href="https://discord.gg/ZRPvCzazB">
+        <span class="icon i-discord" aria-hidden="true"></span>
+        <span class="card-title">Discord</span>
+        <span class="card-desc">Chat and feedback</span>
+      </a>
+      <a class="card" href="https://ko-fi.com/mister_fordo">
+        <span class="icon i-kofi" aria-hidden="true"></span>
+        <span class="card-title">Ko-fi</span>
+        <span class="card-desc">Support the project</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Empire at War Revised is free software under the <a href="https://github.com/EaW-Revised/EaW-Revised/blob/main/LICENSE">GPL-3.0</a>.
+  A fan project, not affiliated with or endorsed by Lucasfilm, Disney, Electronic Arts or Petroglyph. Star Wars and related marks belong to their owners.</p>
+  <p class="footer-links"><a href="https://github.com/EaW-Revised/EaW-Revised/releases">All releases</a><span class="dot"></span><a href="https://github.com/EaW-Revised/EaW-Revised/blob/main/docs/player-guide.md">Player guide</a><span class="dot"></span><a href="https://github.com/EaW-Revised/EaW-Revised/wiki">Wiki</a></p>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

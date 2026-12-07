@@ -1,0 +1,72 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # The main repo can ping this after publishing a release (needs a token with
+  # access to this repo):  gh api repos/EaW-Revised/EaW-Revised.github.io/dispatches -f event_type=release-published
+  repository_dispatch:
+    types: [release-published]
+  # Safety net: refresh the release snapshot. Skips the deploy if nothing changed.
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Snapshot releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/EaW-Revised/EaW-Revised/releases?per_page=30" \
+            --jq '[.[] | {tag_name, name, html_url, published_at, prerelease, draft,
+                   assets: [.assets[] | {name, size, browser_download_url}]}]' > releases.json
+          test "$(jq length releases.json)" -gt 0
+          jq -r '.[0:5][] | "\(.tag_name)\tprerelease=\(.prerelease)\t\(.assets | length) assets"' releases.json
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Skip unchanged scheduled runs
+        id: check
+        run: |
+          changed=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if curl -fsSL "${{ steps.pages.outputs.base_url }}/releases.json" -o live.json \
+               && [ "$(jq -S . live.json)" = "$(jq -S . releases.json)" ]; then
+              changed=false
+              echo "Release snapshot unchanged; not redeploying."
+            fi
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+      - name: Stage site
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          mkdir _site
+          cp -r index.html site.css site.js releases.json assets _site/
+
+      - if: steps.check.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4
