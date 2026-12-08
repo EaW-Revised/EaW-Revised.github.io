@@ -54,6 +54,7 @@ img{max-width:100%;display:block}
 .release-line a{color:var(--ink)}
 .req{color:var(--grey);font-size:13px;max-width:560px;margin:22px auto 0}
 .req em{font-style:normal;color:var(--ink)}
+.req strong{font-weight:600;color:var(--gold)}
 
 .scroll-cue{position:absolute;bottom:26px;left:50%;width:14px;height:14px;border-right:2px solid var(--grey);border-bottom:2px solid var(--grey);transform:translateX(-50%) rotate(45deg);opacity:.6;animation:cue 2s ease-in-out infinite}
 @keyframes cue{50%{transform:translate(-50%,6px) rotate(45deg)}}
