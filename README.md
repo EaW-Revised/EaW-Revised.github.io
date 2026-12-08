@@ -1,4 +1,4 @@
-# eawr.ernst.work
+# eaw-revised.github.io
 
 Landing page for [Empire at War Revised](https://github.com/EaW-Revised/EaW-Revised).
 Plain static HTML/CSS/JS, no build step, deployed to GitHub Pages by
