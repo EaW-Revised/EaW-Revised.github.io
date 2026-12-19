@@ -6,7 +6,7 @@ Plain static HTML/CSS/JS, no build step, deployed to GitHub Pages by
 
 ## Download links
 
-Release asset names carry the version (`eaw-revised-v0.3.13-windows-x64-player.zip`)
+Release asset names carry the version (`eaw-revised-v0.3.15.1-windows-x64-setup.exe`)
 and a new release can appear before its Linux build, so links are never hardcoded:
 
 1. The deploy workflow writes `releases.json`, a trimmed snapshot of the release list.
@@ -15,7 +15,8 @@ and a new release can appear before its Linux build, so links are never hardcode
 2. `site.js` reads the snapshot, and also asks the GitHub API directly; the live
    answer wins when it arrives (unauthenticated limit: 60 requests/hour per IP).
 3. Per channel and platform it links the newest release that actually has the file:
-   Windows `*-windows-x64-player.zip`; Linux `*-linux-x64-player.AppImage`,
+   Windows `*-windows-x64-setup.exe` (installer), else `*-windows-x64-player.zip`
+   (previews ship only the zip); Linux `*-linux-x64-player.AppImage`,
    `*-x86_64.AppImage` or `*-linux-x64-player.zip`. Stable skips prereleases;
    Preview includes everything.
 4. Without JS, or if both sources fail, every button goes to `releases/latest`.

@@ -4,7 +4,7 @@
 (() => {
   const REPO = "EaW-Revised/EaW-Revised";
   const ASSETS = {
-    windows: [/windows-x64-player\.zip$/i],
+    windows: [/windows-x64-setup\.exe$/i, /windows-x64-player\.zip$/i],
     linux: [/linux-x64-player\.AppImage$/i, /x86_64\.AppImage$/i, /linux-x64-player\.zip$/i],
   };
 
@@ -83,7 +83,7 @@
       if (f) {
         el.href = f.asset.browser_download_url;
         el.classList.remove("is-disabled");
-        const kind = /\.AppImage$/i.test(f.asset.name) ? "AppImage" : "portable zip";
+        const kind = /\.AppImage$/i.test(f.asset.name) ? "AppImage" : /\.exe$/i.test(f.asset.name) ? "installer" : "portable zip";
         const lag = f.release.tag_name !== h.tag_name ? ` · ${f.release.tag_name}` : "";
         meta.textContent = `x64 · ${kind} · ${fmtSize(f.asset.size)}${lag}`;
       } else {
