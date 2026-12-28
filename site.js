@@ -6,6 +6,7 @@
   const ASSETS = {
     windows: [/windows-x64-setup\.exe$/i, /windows-x64-player\.zip$/i],
     linux: [/linux-x64-player\.AppImage$/i, /x86_64\.AppImage$/i, /linux-x64-player\.zip$/i],
+    macos: [/macos-arm64\.zip$/i],
   };
 
   // "v0.3.14-preview.1" -> [0,3,14,1]; a stable release sorts after its previews.
@@ -83,9 +84,10 @@
       if (f) {
         el.href = f.asset.browser_download_url;
         el.classList.remove("is-disabled");
-        const kind = /\.AppImage$/i.test(f.asset.name) ? "AppImage" : /\.exe$/i.test(f.asset.name) ? "installer" : "portable zip";
+        const mac = os === "macos";
+        const kind = mac ? "untested" : /\.AppImage$/i.test(f.asset.name) ? "AppImage" : /\.exe$/i.test(f.asset.name) ? "installer" : "portable zip";
         const lag = f.release.tag_name !== h.tag_name ? ` · ${f.release.tag_name}` : "";
-        meta.textContent = `x64 · ${kind} · ${fmtSize(f.asset.size)}${lag}`;
+        meta.textContent = `${mac ? "Apple Silicon" : "x64"} · ${kind} · ${fmtSize(f.asset.size)}${lag}`;
       } else {
         el.href = h.html_url;
         el.classList.add("is-disabled");
@@ -96,7 +98,8 @@
 
   // Highlight the visitor's own platform.
   const ua = navigator.userAgent;
-  const mine = /Windows/i.test(ua) ? "windows" : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? "linux" : null;
+  const mine = /Windows/i.test(ua) ? "windows" : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? "linux"
+    : /Macintosh/i.test(ua) && !navigator.maxTouchPoints ? "macos" : null; // an iPad also says Macintosh
   if (mine) document.getElementById("dl-" + mine).classList.add("is-primary");
 
   document.querySelectorAll(".ch").forEach((b) => b.addEventListener("click", () => {

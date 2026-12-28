@@ -17,7 +17,7 @@ and a new release can appear before its Linux build, so links are never hardcode
 3. Per channel and platform it links the newest release that actually has the file:
    Windows `*-windows-x64-setup.exe` (installer), else `*-windows-x64-player.zip`
    (previews ship only the zip); Linux `*-linux-x64-player.AppImage`,
-   `*-x86_64.AppImage` or `*-linux-x64-player.zip`. Stable skips prereleases;
+   `*-x86_64.AppImage` or `*-linux-x64-player.zip`; Mac `*-macos-arm64.zip`. Stable skips prereleases;
    Preview includes everything.
 4. Without JS, or if both sources fail, every button goes to `releases/latest`.
 
